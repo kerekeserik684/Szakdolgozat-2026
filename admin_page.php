@@ -52,31 +52,46 @@ $topProducts = $conn->query("
 
 // Lekérdezzük azokat a termékeket, amelyek készlete alacsonyabb, mint a jelzőkészlet és még nincs beérkezett rendelésük
 $toOrder = $conn->query("
-    SELECT p.product_number, p.name, p.quantity, p.indicator_set, p.quantity_price, p.minimum_order_qty, p.order_price
+    SELECT p.product_number, p.name, p.quantity, p.indicator_set, p.quantity_price,
+    p.minimum_order_qty, p.order_price
     FROM products p
     WHERE p.quantity < p.indicator_set
       AND NOT EXISTS (SELECT 1
           FROM orders o
           WHERE o.product_id = p.product_number
-            AND o.status = 'Rendelve'
-      )
-");
+            AND o.status = 'Rendelve')");
+
 if (isset($_POST['order_submit'])) {
-    foreach ($_POST['multiplier'] as $product_number => $multiplier){if ($multiplier == 0) continue;
-        $p = $conn->query("
-            SELECT minimum_order_qty 
-            FROM products 
-            WHERE product_number = '$product_number'
-        ")->fetch_assoc();
+    $selectStmt = $conn->prepare("
+        SELECT minimum_order_qty
+        FROM products
+        WHERE product_number = ?
+    ");
+    $insertStmt = $conn->prepare("
+        INSERT INTO orders (product_id, multiplier, status)
+        VALUES (?, ?, 'Rendelve')
+    ");
+    foreach ($_POST['multiplier'] as $product_number => $multiplier) {
+        $product_number = (string)$product_number;
+        $multiplier = (int)$multiplier;
+        if ($multiplier <= 0 || empty($product_number)) {
+            continue;}
+        // Minimum rendelési mennyiség lekérdezése
+        $selectStmt->bind_param("s", $product_number);
+        $selectStmt->execute();
+        $p = $selectStmt->get_result()->fetch_assoc();
+        if (!$p) {
+            continue;}
         $ordered_amount = $p['minimum_order_qty'] * $multiplier;
-        $conn->query("
-            INSERT INTO orders (product_id, multiplier, status)
-            VALUES ('$product_number', $multiplier, 'Rendelve')");}
+        // Rendelés rögzítése
+        $insertStmt->bind_param("si", $product_number, $multiplier);
+        $insertStmt->execute();}
+    $selectStmt->close();
+    $insertStmt->close();
     $_SESSION['msg_save'] = "Adatok sikeresen frissítve!";
     header("Location: admin_page.php");
-    exit();
-    
-}
+    exit();}
+
 ?>
 
 
@@ -176,7 +191,7 @@ if (isset($_POST['order_submit'])) {
                                 <td><?= $p['quantity'] ?></td>
                                 <td><?= $p['indicator_set'] ?></td>
                                 <td><?= $p['order_price'] ?> Ft</td>
-
+                            <?php if ($_SESSION['role'] == 'admin'): ?>
                                 <td>
                                     <select name="multiplier[<?= $p['product_number'] ?>]">
                                         <option value="0">0×</option>
@@ -186,6 +201,7 @@ if (isset($_POST['order_submit'])) {
                                         <option value="4">4×</option>
                                     </select>
                                 </td>
+                            <?php endif; ?>
                             </tr>
                         <?php endwhile; ?>
                     </table>

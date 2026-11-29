@@ -419,7 +419,6 @@ if ($product) {
         <h4>Termék fogyása</h4>
 
         <?php if ($product): ?>
-
             <table class="movement-table">
                 <tr>
                     <th>Dátum</th>
@@ -428,7 +427,6 @@ if ($product) {
                     <th>Felhasználó</th>
                     <th>Ok</th>
                 </tr>
-
                 <?php while ($m = $movements->fetch_assoc()): ?>
                     <?php 
                         $reason = $m['reason'];
@@ -449,11 +447,8 @@ if ($product) {
                     </tr>
                 <?php endwhile; ?>
             </table>
-
         <?php else: ?>
-
             <p>Nincs kiválasztott termék.</p>
-
         <?php endif; ?>
         <?php if ($_SESSION['role'] === 'admin'): ?>
         <h4>Eltéréskönyvelés</h4>

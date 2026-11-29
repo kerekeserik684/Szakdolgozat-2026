@@ -181,35 +181,31 @@ if (isset($_POST['assign_service'])) {
 }
 
 if ($guest) {
-
     $guest_id = $guest['guest_id'];
     $today = date('Y-m-d');
-
-    $active_service = $conn->query("
+    $stmt = $conn->prepare("
         SELECT gs.*, s.service_name, s.service_price, s.max_entries
         FROM service_guest gs
         JOIN services s ON gs.service_id = s.service_id
-        WHERE gs.guest_id = '$guest_id'
-          AND gs.start_date <= '$today'
-          AND gs.end_date >= '$today'
+        WHERE gs.guest_id = ?
+          AND gs.start_date <= ?
+          AND gs.end_date >= ?
         ORDER BY gs.id DESC
         LIMIT 1
-    ")->fetch_assoc();
-
+    ");
+    $stmt->bind_param("sss", $guest_id, $today, $today);
+    $stmt->execute();
+    $active_service = $stmt->get_result()->fetch_assoc();
     if ($active_service) {
-
         if ($active_service['service_entries'] !== null && $active_service['service_entries'] < 1) {
             $msg_service_error = "A szolgáltatás lejárt (nincs több felhasználható alkalom).";
         } else {
             $msg_service = "Van érvényes szolgáltatása ma: " .
                            $active_service['service_name'] .
-                           " (" . $active_service['service_price'] . " Ft)";
-        }
-
+                           " (" . $active_service['service_price'] . " Ft)";}
     } else {
-        $msg_service_error = "Nincs érvényes szolgáltatása a mai napra.";
-    }
-}
+        $msg_service_error = "Nincs érvényes szolgáltatása a mai napra.";}
+    $stmt->close();}
 
 if (isset($_FILES['guest_photo']) && $_FILES['guest_photo']['error'] === 0) {
 

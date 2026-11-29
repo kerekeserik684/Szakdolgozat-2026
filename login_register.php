@@ -24,8 +24,10 @@ if (isset($_POST['register'])) {
     if (isset($_POST['login'])) {
         $email = $_POST['email'];
         $password = $_POST['password'];
-
-        $result = $conn->query("SELECT * FROM users WHERE email = '$email'");
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
         if ($result->num_rows > 0) {
             $user = $result->fetch_assoc();
             if (password_verify($password, $user['password'])) {
@@ -33,19 +35,12 @@ if (isset($_POST['register'])) {
                 $_SESSION['email'] = $user['email'];
                 $_SESSION['role'] = $user['role'];
                 $_SESSION['user_id'] = $user['id'];
-
             if ($user['first_log'] == 1) {
                 header("Location: new_password_page.php");
-                exit();
-            }
-
+                exit();}
                 header("Location: admin_page.php");
-                exit();
-            }
-        }
-
-        $_SESSION['login_error'] = 'Invalid email or password.';
+                exit();}}
+        $_SESSION['login_error'] = 'Helytelen e-mail címet vagy jelszót adtál meg!';
         $_SESSION['active_form'] = 'login';
         header("Location: index.php");
-        exit();
-    }
+        exit();}
