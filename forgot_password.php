@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     unset($_SESSION["reset_started"]);
                 }
             } else {
-                $msg_already = "Nincs ilyen e-mail-címmel regisztrált felhasználó!";
+                $msg_already = "Nincs ilyen e-maillel regisztrált felhasználó!";
                 unset($_SESSION["reset_email"]);
                 unset($_SESSION["reset_started"]);
             }

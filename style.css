@@ -492,6 +492,15 @@ p:not(.msg-success):not(.msg-error) {
 .top-section select {
     width: 250px;
     text-align: center;
+    
+}
+
+/* Űrlap mezőinek egymás alá rendezése */
+.top-section form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Két gomb egymás mellett */

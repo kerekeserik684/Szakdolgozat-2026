@@ -11,18 +11,27 @@ if (!isset($_SESSION['email'])) {
 $guest = null;
 $key = null;
 
-if (isset($_GET['id'])) {
+if (isset($_GET['search']) && isset($_GET['id'])) {
+
     $id = $_GET['id'];
 
     $result = $conn->query("SELECT * FROM guests WHERE guest_card_id = '$id'");
 
     if ($result->num_rows > 0) {
         $guest = $result->fetch_assoc();
-    }
-    $keyResult = $conn->query("SELECT * FROM keys_ WHERE guest_card_id = '$id' AND returned_at IS NULL");
 
-    if ($keyResult->num_rows > 0) {
-        $key = $keyResult->fetch_assoc();
+        $keyResult = $conn->query("
+            SELECT * FROM keys_
+            WHERE guest_card_id = '$id'
+            AND returned_at IS NULL
+        ");
+
+        if ($keyResult->num_rows > 0) {
+            $key = $keyResult->fetch_assoc();
+        }
+
+    } else {
+        $msg_service_error = "Még nem létezik ilyen vendég!";
     }
     if (isset($_POST['remove_key']) && $guest) {
 
@@ -326,8 +335,12 @@ if (isset($_POST['product_consume'])) {
 
     <!-- Vendég ID mező + keresés egy formban -->
     <form method="GET" class="id-box">
-        <input type="text" name="id" placeholder="Vendég ID..." class="search-input" value="<?= $_GET['id'] ?? '' ?>">
-        <button type="submit" class="search-btn">Keresés</button>
+        <input type="text" name="id" placeholder="Vendég ID..." class="search-input"
+            value="<?= htmlspecialchars($_GET['id'] ?? '') ?>">
+
+        <button type="submit" name="search" value="1" class="search-btn">
+            Keresés
+        </button>
     </form>
 
     <!-- Kulcs hozzáadása + visszavétele gombok egymás mellett -->

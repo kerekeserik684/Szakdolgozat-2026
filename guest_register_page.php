@@ -3,25 +3,64 @@
 require_once "config.php";
 
 session_start();
+
 if (!isset($_SESSION['email'])) {
     header("Location: index.php");
     exit();
 }
 
 if (isset($_POST['register_guest'])) {
+
     $first_name = $_POST['guest_first_name'];
     $last_name = $_POST['guest_last_name'];
+    $residence = $_POST['guest_residence'];
+    $email = $_POST['guest_email'];
+    $phone = $_POST['guest_phone'];
+    $birth_date = $_POST['guest_birth_date'];
+    $sex = $_POST['guest_sex'];
     $card_id = $_POST['guest_card_id'];
 
+    // Kép feltöltése
     $photo_name = time() . "_" . basename($_FILES['guest_photo']['name']);
     $target_path = "guest_photos/" . $photo_name;
 
     move_uploaded_file($_FILES['guest_photo']['tmp_name'], $target_path);
-    $conn->query("INSERT INTO guests (guest_first_name, guest_last_name, guest_card_id, guest_photo) VALUES ('$first_name', '$last_name', '$card_id', '$photo_name')");
+
+    // Vendég adatainak rögzítése
+    $stmt = $conn->prepare("
+        INSERT INTO guests (
+            guest_first_name,
+            guest_last_name,
+            guest_residence,
+            guest_email,
+            guest_phone,
+            guest_birth_date,
+            guest_sex,
+            guest_card_id,
+            guest_photo
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ");
+
+    $stmt->bind_param(
+        "sssssssss",
+        $first_name,
+        $last_name,
+        $residence,
+        $email,
+        $phone,
+        $birth_date,
+        $sex,
+        $card_id,
+        $photo_name
+    );
+
+    $stmt->execute();
+    $stmt->close();
 
     header("Location: guests_page.php");
     exit();
 }
+
 ?>
 
 
@@ -81,6 +120,16 @@ if (isset($_POST['register_guest'])) {
         <input type="text" name="guest_first_name" placeholder="Keresztnév" class="search-input" required>
 
         <input type="text" name="guest_last_name" placeholder="Vezetéknév" class="search-input" required>
+
+        <input type="text" name="guest_residence" placeholder="Lakcím" class="search-input" required>
+
+        <input type="email" name="guest_email" placeholder="E-mail" class="search-input" required>
+
+        <input type="text" name="guest_phone" placeholder="Telefon" class="search-input" required>
+
+        <input type="text" name="guest_birth_date" placeholder="Születési dátum" class="search-input" required>
+
+        <input type="text" name="guest_sex" placeholder="Nem" class="search-input" required>
 
         <input type="text" name="guest_card_id" placeholder="Kártya ID" class="search-input" required>
 
