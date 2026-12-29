@@ -116,7 +116,7 @@ if (isset($_POST['register_guest'])) {
 <div class="top-section">
 
     <form method="POST" action="guest_register_page.php" enctype="multipart/form-data">
-
+        
         <input type="text" name="guest_first_name" placeholder="Keresztnév" class="search-input" required>
 
         <input type="text" name="guest_last_name" placeholder="Vezetéknév" class="search-input" required>

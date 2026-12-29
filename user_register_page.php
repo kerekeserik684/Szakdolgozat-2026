@@ -87,20 +87,16 @@ if (isset($_POST['create_user'])) {
 
     <form method="POST">
 
-        <label>Név:</label>
-        <input type="text" name="name" required>
+        <input type="text" name="name" placeholder="Név" class="search-input" required>
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
+        <input type="email" name="email" placeholder="Email" class="search-input" required>
 
-        <label>Szerepkör:</label>
-        <select name="role">
+        <select name="role" class="search-input">
             <option value="admin">Admin</option>
             <option value="user">Recepciós</option>
         </select>
 
-        <label>Ideiglenes jelszó:</label>
-        <input type="text" name="temp_password" placeholder="123" required>
+        <input type="text" name="temp_password" placeholder="Ideiglenes jelszó" class="search-input" required>
 
         <button type="submit" name="create_user" class="search-btn">Felhasználó létrehozása</button>
 

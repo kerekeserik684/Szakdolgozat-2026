@@ -98,17 +98,13 @@ if (isset($_POST['create_service'])) {
 
             <form method="POST">
 
-                <label>Szolgáltatás neve:</label>
-                <input type="text" name="service_name" required>
+                <input type="text" name="service_name" placeholder="Szolgáltatás neve" class="search-input" required>
 
-                <label>Ár (Ft):</label>
-                <input type="number" name="service_price" required>
+                <input type="number" name="service_price" placeholder="Ár (Ft)" class="search-input" required>
 
-                <label>Érvényesség (nap):</label>
-                <input type="number" name="valid_days" required>
+                <input type="number" name="valid_days" placeholder="Érvényesség (nap)" class="search-input" required>
 
-                <label>Alkalmak száma (opcionális):</label>
-                <input type="number" name="max_entries" placeholder="Hagyja üresen, ha nincs limit">
+                <input type="number" name="max_entries" placeholder="Alkalmak száma (opcionális)" class="search-input">
 
                 <button type="submit" name="create_service" class="search-btn">
                     Szolgáltatás létrehozása
