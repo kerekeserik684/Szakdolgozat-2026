@@ -641,7 +641,7 @@ p:not(.msg-success):not(.msg-error) {
 .output-field span,
 .output-field input,
 .output-field select {
-    width: 140%;
+    width: 100%;
     min-height: 45px;
     display: flex;
     align-items: center;
@@ -680,4 +680,138 @@ p:not(.msg-success):not(.msg-error) {
 .movement-table tr.green {
     background-color: #e5ffe5 !important;
     color: green !important;
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+
+    .page-wrapper {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 20px;
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .menu-header {
+        margin-bottom: 20px;
+    }
+
+    .main-content {
+        padding: 25px;
+        width: 100%;
+    }
+
+    .bottom-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+    }
+}
+
+/* Mobil */
+@media screen and (max-width: 768px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .kpi-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .kpi-card,
+    .kpi-card:nth-child(4),
+    .kpi-card:nth-child(5),
+    .kpi-card:nth-child(6) {
+        grid-column: 1 / -1;
+    }
+
+    .login-wrapper {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .left-side {
+        min-height: 250px;
+        margin-right: 0;
+    }
+
+    .left-side h1 {
+        font-size: clamp(30px, 8vw, 50px);
+    }
+
+    .right-side {
+        padding: 25px;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .form-box h2 {
+        font-size: 28px;
+    }
+
+    .photo-name-row {
+        flex-direction: column;
+    }
+
+    .output-field {
+        width: 100%;
+    }
+
+    .output-field span,
+    .output-field input,
+    .output-field select {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+}
+
+/* Kis mobil */
+@media screen and (max-width: 480px) {
+
+    .menu {
+        padding: 15px;
+    }
+
+    .menu button {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .right-side {
+        padding: 20px;
+    }
+
+    .guest-photo,
+    .product-photo {
+        width: 100%;
+        max-width: 230px;
+    }
+
+    .form-box input,
+    .form-box button {
+        padding: 12px;
+    }
 }

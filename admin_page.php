@@ -205,7 +205,9 @@ if (isset($_POST['order_submit'])) {
                             </tr>
                         <?php endwhile; ?>
                     </table>
+                <?php if ($_SESSION['role'] == 'admin'): ?>
                     <button type="submit" name="order_submit">Rendelés rögzítése</button>
+                <?php endif; ?>
                 </form>
             </div>
     </div>
